@@ -1,0 +1,45 @@
+{
+  "product": "CleanAudit Web",
+  "upstream": {
+    "repository": "https://github.com/brerei/Clean-Audit",
+    "privateRepository": true,
+    "version": "0.1.0-beta.1",
+    "baseCommit": "eaf4e89c63714c01ac7245f535d87026e5a2afc4",
+    "releaseTag": null,
+    "publishedCuratedRelease": false,
+    "sourceSnapshot": "app-source/",
+    "selectedSourceFileCount": 38,
+    "sha256Manifest": "UPSTREAM-SHA256SUMS",
+    "sha256ManifestDigest": "90726e43e88993fbcb8e8e3eac453739b6d14ace9afde3bde8c190d95d4eb7c5"
+  },
+  "selectedLocalOverlays": [
+    "src/data/example-templates.de.ts",
+    "src/data/example-templates.en.ts",
+    "src/data/example-templates.tr.ts",
+    "src/data/example-templates.uk.ts",
+    "src/assets/fonts/LICENSE-NotoSans.txt",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "adapterOnlyChanges": [
+    "vite.config.ts: /app/ base, PWA start_url/scope, icon, navigation fallback, font precache",
+    "index.html: noindex/nofollow and same-origin referrer policy",
+    "playwright.config.ts and e2e/pwa.e2e.ts: /app/ routes and service-worker scope test"
+  ],
+  "assets": [
+    {
+      "path": "app-source/src/assets/fonts/NotoSans-Regular.ttf",
+      "sha256": "34fcb1c5138655fe0f94b065dda8990bc6ef1c8a5e4746dbb77ec7ee15ad3462"
+    },
+    {
+      "path": "app-source/public/cleanaudit.svg",
+      "sha256": "e7050c6989ab0975a7e52b22484e4cdedaef72eb55a077c34ec9f69073a3abc3"
+    }
+  ],
+  "excluded": [
+    ".git history and metadata",
+    "private credentials",
+    "internal documentation and pilot records",
+    "PDF/ZIP artifacts and generated test/build output"
+  ],
+  "releaseStatus": "local candidate only; curated source, ownership, licensing, publication, privacy, security, operational and hosting approvals remain pending"
+}

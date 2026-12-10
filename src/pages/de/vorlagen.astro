@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const description = 'Zehn bearbeitbare Beispielvorlagen für Qualitätskontrollen in der Gebäudereinigung. Die Kriterien sind keine freigegebenen Standards.';
+const templates = ['Büroreinigung', 'Sanitärreinigung', 'Industriereinigung', 'Lager- und Logistikreinigung', 'Treppenhausreinigung', 'Glas- und Fensterreinigung', 'Schulreinigung', 'Hotelreinigung', 'Küchen und Pausenräume', 'Grundreinigung'];
+---
+<SiteLayout title="Prüfungsvorlagen — CleanAudit Web" description={description} lang="de" path="/de/vorlagen/" alternates={[{ lang: 'de', path: '/de/vorlagen/' }, { lang: 'en', path: '/templates/' }]}>
+  <div class="container"><header class="page-hero"><p class="eyebrow">Bearbeitbare Beispiele · keine Standards</p><h1>Bibliothek der Prüfungsvorlagen</h1><p>CleanAudit enthält zehn Ausgangsvorlagen mit jeweils 15 bearbeitbaren Kriterien. Eine Vorlage lässt sich in der App duplizieren und anschließend an Objekt, Vertrag, vereinbarten Leistungsumfang und verantwortliche Prozessverantwortliche anpassen.</p></header>
+    <aside class="notice" role="note"><strong>Keine freigegebenen Verfahren.</strong> Die Kriterien sind Beispiele, keine rechtlichen Vorgaben, Sicherheitschecklisten, vertraglichen Abnahmestandards oder Zertifizierungsmethoden. Inhalte, Gewichte, kritische Merkmale und Übersetzungen vor einem operativen Einsatz prüfen.</aside>
+    <div class="template-grid">{templates.map((name, index) => <article class="template-card"><h2>{String(index + 1).padStart(2, '0')} · {name}</h2><p>15 Beispielkriterien · in der App bearbeitbar</p></article>)}</div>
+    <article class="content"><h2>Bewertung</h2><p>Neue Prüfungen verwenden gewichtete Bewertungen von 1–10. Der gewichtete Mittelwert wird mit 10 multipliziert und ergibt einen Wert von 0–100. „Nicht anwendbar“ zählt als vollständig, wird aber nicht in den Score eingerechnet; ungeprüfte Kriterien halten die Prüfung unvollständig. Das Bestehen hängt zusätzlich von Annahmeschwelle und kritischen Mängeln ab.</p><p>CleanAudit prüft nicht, ob eine Vorlage für einen konkreten Arbeitsplatz geeignet ist. Siehe <a href="/de/dokumentation/#score">Bewertungsdokumentation</a> und <a href="/de/dokumentation/#limits">Freigabegrenzen</a>.</p></article>
+  </div>
+</SiteLayout>

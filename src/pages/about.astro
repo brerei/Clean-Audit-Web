@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const description = 'About CleanAudit Web and its proposed developer, BREREI NordWest GmbH, a commercial-cleaning business exploring practical digital workflows.';
+---
+<SiteLayout title="About CleanAudit Web and its developer" description={description} path="/about/" alternates={[{ lang: 'en', path: '/about/' }, { lang: 'de', path: '/de/ueber/' }]}>
+  <div class="container"><header class="page-hero"><p class="eyebrow">About the developer</p><h1>Built from cleaning operations, shaped for practical use.</h1><p>CleanAudit is an experimental local-first application for documenting quality inspections in commercial cleaning.</p></header>
+    <article class="content"><h2>BREREI NordWest GmbH</h2><p>CleanAudit — Developed by <strong>BREREI NordWest GmbH</strong>. BREREI works in commercial building and industrial cleaning in Bremen and the surrounding region. The company is exploring digital tools that make everyday workflows clearer and easier to document.</p><p>Learn more about the company at <a href="https://brerei-nordwest.de/" rel="noopener noreferrer">brerei-nordwest.de</a>.</p><div class="legal-draft"><strong>Attribution is not a license grant.</strong> The CleanAudit software ownership and authority to license it, as well as company publication authorization, remain under review. This candidate is not approved for public release.</div><h2>Open source status</h2><p>The curated public source repository has not been published. This site therefore does not display a GitHub source link or claim that source code is publicly available.</p><h2>Branding</h2><p>This local candidate uses CleanAudit’s existing green-and-neutral interface palette and a text wordmark. No approved BREREI logo asset was found in the workspace; no unreviewed logo or trademark artwork is used.</p></article>
+  </div>
+</SiteLayout>

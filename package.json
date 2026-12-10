@@ -1,0 +1,23 @@
+{
+  "name": "cleanaudit-web",
+  "private": true,
+  "version": "0.1.0-beta.1",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4 <23"
+  },
+  "scripts": {
+    "dev": "cat app-source/THIRD_PARTY_NOTICES.md THIRD_PARTY_NOTICES.md > public/THIRD_PARTY_NOTICES.md && astro dev --host 127.0.0.1",
+    "dev:app": "npm run dev --prefix app-source -- --host 127.0.0.1",
+    "build": "cat app-source/THIRD_PARTY_NOTICES.md THIRD_PARTY_NOTICES.md > public/THIRD_PARTY_NOTICES.md && npm run build --prefix app-source && astro build && mkdir -p dist/app && cp -R app-source/dist/. dist/app/",
+    "check": "cat app-source/THIRD_PARTY_NOTICES.md THIRD_PARTY_NOTICES.md > public/THIRD_PARTY_NOTICES.md && npm run check --prefix app-source && astro build && mkdir -p dist/app && cp -R app-source/dist/. dist/app/",
+    "test": "npm run test --prefix app-source -- --run",
+    "test:e2e": "npm run test:e2e --prefix app-source",
+    "verify:upstream": "cd app-source && shasum -a 256 -c ../UPSTREAM-SHA256SUMS",
+    "preview": "astro preview --host 127.0.0.1",
+    "preview:local": "npm run build && astro preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "astro": "7.5.0"
+  }
+}

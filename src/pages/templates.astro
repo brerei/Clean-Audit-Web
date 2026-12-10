@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const description = 'Explore ten editable synthetic starting templates for commercial-cleaning quality inspections. These examples are not operating standards.';
+const templates = ['Office cleaning', 'Washroom cleaning', 'Industrial cleaning', 'Warehouse and logistics cleaning', 'Staircase cleaning', 'Glass and window cleaning', 'School cleaning', 'Hotel cleaning', 'Kitchens and break rooms', 'Deep cleaning'];
+---
+<SiteLayout title="Inspection template library — CleanAudit Web" description={description} path="/templates/" alternates={[{ lang: 'en', path: '/templates/' }, { lang: 'de', path: '/de/vorlagen/' }]}>
+  <div class="container"><header class="page-hero"><p class="eyebrow">Editable examples · not standards</p><h1>Inspection template library</h1><p>Ten starting points are included with the CleanAudit app. Each example has 15 editable criteria. Duplicate one in the app, then tailor it to the site, contract, agreed scope, and responsible process owner.</p></header>
+    <aside class="notice" role="note"><strong>These are not approved procedures.</strong> The criteria are illustrative, not a legal requirement, safety checklist, contractual acceptance standard, or certification method. Review the content, weights, critical flags, and translations before any operational use.</aside>
+    <div class="template-grid">{templates.map((name, index) => <article class="template-card"><h2>{String(index + 1).padStart(2, '0')} · {name}</h2><p>15 example criteria · editable in the app</p></article>)}</div>
+    <article class="content"><h2>Scoring reminder</h2><p>New inspections use weighted ratings from 1–10. The weighted mean is multiplied by 10 to produce a 0–100 score. Not-applicable criteria count as complete but are excluded from the score; uninspected criteria keep the inspection incomplete. A pass also depends on the configured acceptance threshold and absence of critical defects.</p><p>CleanAudit does not validate whether a template suits a specific workplace. See the <a href="/docs/#score">scoring documentation</a> and <a href="/docs/#limits">release limits</a>.</p></article>
+  </div>
+</SiteLayout>

@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const description = 'Draft legal and release information for CleanAudit Web. Ownership, licensing, publication approval, and statutory details remain to be confirmed.';
+---
+<SiteLayout title="Legal notice and release status — CleanAudit Web" description={description} path="/legal/" alternates={[{ lang: 'en', path: '/legal/' }, { lang: 'de', path: '/de/impressum/' }]}>
+  <div class="container"><header class="page-hero"><p class="eyebrow">Legal information · draft</p><h1>Legal notice and release status</h1><p>This is an unpublished local candidate. This page is not an approved statutory notice and must not be treated as one.</p></header><article class="content">
+    <div class="legal-draft"><strong>Publication gate: closed.</strong> Company publication authorization, software ownership, licensing authority, legal text, and operational approval have not been confirmed.</div>
+    <h2>Proposed developer attribution</h2><p>CleanAudit — Developed by <strong>BREREI NordWest GmbH</strong>. Proposed company contact:</p><address>BREREI NordWest GmbH<br />Hemelinger Hafendamm 18<br />28309 Bremen<br />Germany<br /><a href="mailto:info@brerei-nordwest.de">info@brerei-nordwest.de</a><br /><a href="https://brerei-nordwest.de/" rel="noopener noreferrer">brerei-nordwest.de</a></address>
+    <h2>Details still requiring verification</h2><p>Before publication, an authorized reviewer must confirm the current legal entity name, representation, commercial-register details, tax information, required contact information, and whether any further statutory disclosures apply. No unverified register, VAT, insurance, or individual details are asserted here.</p>
+    <h2>Software and licensing</h2><p>The proposed MIT license in the upstream project has not been approved by a confirmed rights holder. Attribution does not establish ownership or a distribution license. The curated public source repository has not been published; no source-code link is offered.</p>
+    <h2>Beta limitations</h2><p>CleanAudit Web is experimental and not approved for operational use. Example templates and scoring settings are illustrative, not contractual, safety, legal, or certification standards. No GDPR-compliance, industry-certification, legal-review, or independent-security-certification claim is made.</p>
+  </article></div>
+</SiteLayout>

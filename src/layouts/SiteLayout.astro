@@ -1,0 +1,85 @@
+---
+import '../styles/site.css';
+import { SITE_ORIGIN, PUBLICATION_APPROVED } from '../site-config';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'en' | 'de';
+  path: string;
+  alternates?: { lang: string; path: string }[];
+  schema?: Record<string, unknown>;
+}
+const { title, description, lang = 'en', path, alternates = [], schema } = Astro.props;
+const canonical = new URL(path, SITE_ORIGIN).href;
+const robots = PUBLICATION_APPROVED ? 'index,follow' : 'noindex,nofollow';
+const de = lang === 'de';
+const links = de
+  ? [{ href: '/de/dokumentation/', label: 'Dokumentation' }, { href: '/de/vorlagen/', label: 'Vorlagen' }, { href: '/de/ueber/', label: 'Über BREREI' }]
+  : [{ href: '/docs/', label: 'Documentation' }, { href: '/templates/', label: 'Templates' }, { href: '/about/', label: 'About' }];
+const legalPath = de ? '/de/impressum/' : '/legal/';
+const privacyPath = de ? '/de/datenschutz/' : '/privacy/';
+const docsPath = de ? '/de/dokumentation/' : '/docs/';
+const structuredData = schema ? { ...schema, url: canonical } : undefined;
+const defaultPath = alternates.find((item) => item.lang === 'en')?.path ?? '/';
+
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#f5f7f4" />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((item) => <link rel="alternate" hreflang={item.lang} href={new URL(item.path, SITE_ORIGIN).href} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(defaultPath, SITE_ORIGIN).href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CleanAudit Web" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/social-preview.png', SITE_ORIGIN).href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CleanAudit Web — local-first quality inspections" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('/social-preview.png', SITE_ORIGIN).href} />
+    <title>{title}</title>
+    {structuredData && PUBLICATION_APPROVED && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{de ? 'Zum Inhalt springen' : 'Skip to content'}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={de ? '/de/' : '/'} aria-label={de ? 'CleanAudit Web Startseite' : 'CleanAudit Web home'}><span>CleanAudit <small>Web</small></span></a>
+        <nav class="main-nav" aria-label={de ? 'Hauptnavigation' : 'Main navigation'}>
+          {links.map((link) => <a href={link.href}>{link.label}</a>)}
+          <a class="language-link" href={de ? '/' : '/de/'} lang={de ? 'en' : 'de'}>{de ? 'English' : 'Deutsch'}</a>
+          <a class="button button-small" href="/app/">{de ? 'Kostenlos starten' : 'Open the app'}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>CleanAudit — {de ? 'entwickelt von' : 'Developed by'} BREREI NordWest GmbH.</strong>
+          <p>{de ? 'Gebäudereinigung und digitale Arbeitsabläufe — transparent, lokal und ohne Benutzerkonto.' : 'Commercial cleaning and digital workflows — transparent, local, and without an account.'}</p>
+          <a href="https://brerei-nordwest.de/" rel="noopener noreferrer">brerei-nordwest.de</a>
+        </div>
+        <nav aria-label={de ? 'Rechtliche Informationen' : 'Legal information'}>
+          <a href={privacyPath}>{de ? 'Datenschutz' : 'Privacy'}</a>
+          <a href={legalPath}>{de ? 'Impressum / Rechtsstatus' : 'Legal and release status'}</a>
+          <a href={docsPath}>{de ? 'Dokumentation' : 'Documentation'}</a>
+          <a href="/THIRD_PARTY_NOTICES.md">{de ? 'Drittanbieterhinweise' : 'Third-party notices'}</a>
+        </nav>
+        <p class="beta-note">{de ? 'Experimentelle Beta · nicht für produktive oder sensible Daten freigegeben.' : 'Experimental beta · not approved for production or sensitive data.'}</p>
+      </div>
+    </footer>
+  </body>
+</html>

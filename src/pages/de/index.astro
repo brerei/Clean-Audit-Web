@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const description = 'CleanAudit Web ist eine experimentelle, kostenlose Browser-App für lokale Qualitätskontrollen in der Gebäudereinigung. Ohne Konto und Synchronisierung.';
+---
+<SiteLayout title="CleanAudit Web — Qualitätskontrollen lokal im Browser" description={description} lang="de" path="/de/" alternates={[{ lang: 'de', path: '/de/' }, { lang: 'en', path: '/' }]}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Experimentelle Beta · kein Benutzerkonto</p>
+        <h1>Qualitätskontrollen direkt im Browser.</h1>
+        <p class="lead">Digitale Checklisten für die gewerbliche Gebäudereinigung. Dokumentieren Sie Räume, gewichtete Kriterien, Mängel, Fotos und Maßnahmen — mit Daten, die in diesem Browserprofil bleiben.</p>
+        <div class="hero-actions"><a class="button" href="/app/">CleanAudit kostenlos starten</a><a class="button button-secondary" href="/de/dokumentation/">So funktioniert es</a></div>
+        <p class="fine-print">Der erste Aufruf benötigt eine Verbindung. Nach dem Laden und Zwischenspeichern der App-Dateien können unterstützte Abläufe offline funktionieren. Kein CleanAudit-Konto, kein App-Backend, keine Synchronisierung, Analyse oder Telemetrie.</p>
+      </div>
+      <aside class="preview-card" aria-label="Beispiel einer Prüfung">
+        <span class="badge">Synthetisches Beispiel</span>
+        <h2>Demobüro · Nord- und Südraum</h2>
+        <div class="preview-row"><span class="preview-label">Prüfungsstatus</span><strong>In Bearbeitung</strong></div>
+        <div class="preview-row"><span class="preview-label">Bewertete Kriterien</span><strong>2 von 6</strong></div>
+        <div class="preview-row"><span class="preview-label">Nachverfolgung</span><strong class="score-chip">1 Maßnahme offen</strong></div>
+        <p class="small">Illustrative Browserdaten. Das Beispiel ist unvollständig und zeigt weder einen bestandenen Score noch einen freigegebenen Dienstleistungsstandard.</p>
+      </aside>
+    </div>
+  </section>
+  <div class="container"><aside class="notice" role="note"><strong>In dieser experimentellen Beta nur synthetische Daten verwenden.</strong> Browserdaten sind in CleanAudit nicht verschlüsselt und können durch Löschen oder Verdrängen des Speichers verloren gehen. ZIP-Backups sind unverschlüsselt. Personen mit Zugriff auf das Geräteprofil können lokale Daten einsehen.</aside></div>
+  <section class="section"><div class="container"><h2>Ein Prüfablauf — ohne Serverkonto</h2><p class="section-intro">CleanAudit verarbeitet Prüfungen lokal im Browser. Die öffentliche Website liefert statische Dateien aus; die Anwendung überträgt keine Prüfungsdaten, Fotos oder Backups an Vercel oder einen anderen Dienst.</p><div class="card-grid">
+    <article class="card"><span class="feature-icon" aria-hidden="true">01</span><h3>Objekte organisieren</h3><p>Objekte und Räume verwalten, mehrere Räume auswählen und bearbeitbare Beispielvorlagen verwenden.</p></article>
+    <article class="card"><span class="feature-icon" aria-hidden="true">02</span><h3>Nachvollziehbar bewerten</h3><p>Gewichtete Kriterien von 1–10, „nicht anwendbar“, kritische Mängel und Quality Score v2.</p></article>
+    <article class="card"><span class="feature-icon" aria-hidden="true">03</span><h3>Maßnahmen dokumentieren</h3><p>Mängel und Fotos erfassen, Korrekturmaßnahmen verwalten und PDF- oder CSV-Exporte erstellen.</p></article>
+    <article class="card"><span class="feature-icon" aria-hidden="true">04</span><h3>Offline arbeiten</h3><p>Nach dem ersten erfolgreichen Aufruf und dem Laden der App-Dateien können unterstützte Abläufe offline funktionieren.</p></article>
+    <article class="card"><span class="feature-icon" aria-hidden="true">05</span><h3>Lokales Backup</h3><p>ZIP-Backups exportieren und wiederherstellen. Das Archiv ist unverschlüsselt; sicher und getrennt aufbewahren.</p></article>
+    <article class="card"><span class="feature-icon" aria-hidden="true">06</span><h3>Vier App-Sprachen</h3><p>Deutsch, Englisch, Türkisch und Ukrainisch stehen für Oberfläche und Berichte bereit.</p></article>
+  </div></div></section>
+  <section class="section section-muted"><div class="container hero-grid"><div><p class="eyebrow">Synthetisches Beispiel ausprobieren</p><h2>Leer starten. Beispieldaten nur auf Wunsch laden.</h2><p>Das Dashboard bietet „Demobüro“-Beispieldaten an, wenn noch keine Prüfung vorhanden ist. Der Klick fügt lokale Beispieldaten hinzu und ersetzt keine bestehenden Datensätze. Sie können die Beispielprüfung abschließen, die offene Maßnahme ansehen, einen PDF-Bericht erzeugen und ein Backup exportieren.</p><p class="small">Das Beispiel enthält ein fiktives Objekt mit zwei Räumen. Für Fototests ausschließlich synthetische Bilder hinzufügen.</p></div><div class="content-panel"><h3>Wichtige Grenzen</h3><ul><li>Nicht für den operativen oder produktiven Einsatz freigegeben.</li><li>Bis zur Datenschutz- und Betriebsfreigabe nur synthetische oder nicht sensible Daten verwenden.</li><li>Vorlagen, Gewichtungen und Schwellenwerte sind Beispiele, keine Normen oder Zertifizierungskriterien.</li><li>Keine Aussage zu Rechtskonformität, DSGVO-Konformität, Branchenzertifizierung oder unabhängiger Sicherheitszertifizierung.</li></ul></div></div></section>
+  <section class="section"><div class="container"><h2>Weiterführende Informationen</h2><div class="hero-actions"><a class="button button-secondary" href="/de/vorlagen/">10 Beispielvorlagen ansehen</a><a class="button button-secondary" href="/de/ueber/">Über die Entwicklerin</a><a class="button button-secondary" href="/de/datenschutz/">Datenschutz und Speichergrenzen</a></div></div></section>
+</SiteLayout>

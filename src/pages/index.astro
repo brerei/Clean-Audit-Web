@@ -1,0 +1,59 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const description = 'CleanAudit Web is an experimental, free browser app for local-first quality inspections in commercial cleaning. No account or synchronization.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'CleanAudit Web',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any modern web browser',
+  softwareVersion: '0.1.0-beta.1',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  description,
+  featureList: ['Local browser storage', 'Offline use after assets are cached', 'Inspection reports, corrective actions, PDF, CSV, and ZIP backup'],
+};
+---
+<SiteLayout title="CleanAudit Web — local-first quality inspections" description={description} lang="en" path="/" alternates={[{ lang: 'en', path: '/' }, { lang: 'de', path: '/de/' }]} schema={schema}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Experimental beta · no account</p>
+        <h1>Quality inspections, directly in your browser.</h1>
+        <p class="lead">A practical digital checklist for commercial cleaning teams. Record rooms, weighted criteria, defects, photos, and corrective actions — with data stored in this browser profile.</p>
+        <div class="hero-actions"><a class="button" href="/app/">Open CleanAudit free</a><a class="button button-secondary" href="/docs/">How it works</a></div>
+        <p class="fine-print">First visit requires a connection. After the app and its assets are cached, supported workflows can run offline. No CleanAudit account, app backend, sync, analytics, or telemetry.</p>
+      </div>
+      <aside class="preview-card" aria-label="Example inspection summary">
+        <span class="badge">Synthetic example</span>
+        <h2>Demo Office · North and South rooms</h2>
+        <div class="preview-row"><span class="preview-label">Inspection state</span><strong>In progress</strong></div>
+        <div class="preview-row"><span class="preview-label">Criteria rated</span><strong>2 of 6</strong></div>
+        <div class="preview-row"><span class="preview-label">Follow-up</span><strong class="score-chip">1 action open</strong></div>
+        <p class="small">Illustrative browser data. The example is incomplete and does not imply a passing score or approved service standard.</p>
+      </aside>
+    </div>
+  </section>
+  <div class="container"><aside class="notice" role="note"><strong>Use synthetic data only in this experimental beta.</strong> Browser records are not encrypted by CleanAudit and can be lost when storage is cleared or evicted. ZIP backups are unencrypted. People with access to the device profile may access local data.</aside></div>
+  <section class="section">
+    <div class="container">
+      <h2>One inspection workflow, no server account</h2>
+      <p class="section-intro">CleanAudit keeps the inspection engine in the browser. The public website distributes static files; the application does not send records, photos, or backups to Vercel or another service.</p>
+      <div class="card-grid">
+        <article class="card"><span class="feature-icon" aria-hidden="true">01</span><h3>Organize places</h3><p>Create sites and rooms, select multiple rooms, and use editable example templates.</p></article>
+        <article class="card"><span class="feature-icon" aria-hidden="true">02</span><h3>Assess consistently</h3><p>Use weighted 1–10 criteria, “not applicable,” critical-defect flags, and a transparent Quality Score v2.</p></article>
+        <article class="card"><span class="feature-icon" aria-hidden="true">03</span><h3>Document follow-up</h3><p>Record defects and photos, assign corrective actions, and export reports as PDF or CSV.</p></article>
+        <article class="card"><span class="feature-icon" aria-hidden="true">04</span><h3>Work offline</h3><p>After the first successful load and asset cache, supported workflows can work without a connection.</p></article>
+        <article class="card"><span class="feature-icon" aria-hidden="true">05</span><h3>Keep a local backup</h3><p>Export and restore a ZIP backup. The archive is unencrypted; store it separately and securely.</p></article>
+        <article class="card"><span class="feature-icon" aria-hidden="true">06</span><h3>Choose a language</h3><p>The inspection app includes German, English, Turkish, and Ukrainian interfaces and reports.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section section-muted">
+    <div class="container hero-grid">
+      <div><p class="eyebrow">Try the synthetic example</p><h2>Start empty. Load the sample only when you choose.</h2><p>The dashboard offers a clearly named Demo Office sample when there are no inspections. It adds example records locally; it does not replace existing records. You can complete the sample inspection, review its open action, generate a PDF, and export a backup.</p><p class="small">The sample starts with one fictional site and two rooms. Add only synthetic images when trying photo documentation.</p></div>
+      <div class="content-panel"><h3>Important limits</h3><ul><li>Not approved for operational or production use.</li><li>Use synthetic or non-sensitive data only until privacy and operational approvals are complete.</li><li>Templates, weights, and thresholds are examples, not standards or certification criteria.</li><li>No legal, GDPR-compliance, industry-certification, or independent-security-certification claim is made.</li></ul></div>
+    </div>
+  </section>
+  <section class="section"><div class="container"><h2>Useful references</h2><div class="hero-actions"><a class="button button-secondary" href="/templates/">Browse the 10 example templates</a><a class="button button-secondary" href="/about/">About the developer</a><a class="button button-secondary" href="/privacy/">Privacy and storage limits</a></div></div></section>
+</SiteLayout>

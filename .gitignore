@@ -1,0 +1,28 @@
+# Build output and local dependencies
+node_modules/
+app-source/node_modules/
+dist/
+app-source/dist/
+.astro/
+.vercel/
+coverage/
+playwright-report/
+test-results/
+app-source/artifacts/
+app-source/test-results/
+app-source/playwright-report/
+
+# Local release notes are not part of the build repository
+/DEPLOYMENT.md
+/UPSTREAM.md
+
+# Local/generated files and credentials
+public/THIRD_PARTY_NOTICES.md
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.log
+.DS_Store
