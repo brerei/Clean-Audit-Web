@@ -19,17 +19,19 @@ npm run preview
 
 The app and site build from this repository alone. `UPSTREAM.json` pins the selected CleanAudit snapshot to version `0.1.0-beta.1` and base commit `eaf4e89c63714c01ac7245f535d87026e5a2afc4`; `UPSTREAM-SHA256SUMS` records the selected source checksums. The snapshot is not a curated or approved upstream release.
 
-## Vercel import
+## Vercel multi-service configuration
 
-- Git repository: `brerei/Clean-Audit-Web`; branch: `main`
-- Root directory: `.`
-- Framework preset: **Other**
-- Install command: `npm ci && npm ci --include=dev --prefix app-source`
-- Build command: `npm run build`
-- Output directory: `dist`
-- Node.js: 22.x, at least 22.23.4
+The confirmed services are `website` (Astro, root `.`) and `inspection-app` (Vite, root `app-source`). The website receives `/` and other non-app paths; the inspection app receives `/app/` paths. The app rewrite strips `/app` for static route lookup while the browser-visible paths, asset URLs, and service-worker scope stay under `/app/`.
 
-These settings are also in `vercel.json`. Production builds require `PUBLIC_SITE_ORIGIN` to be set to the verified canonical origin. Landing-page indexing remains disabled unless the production build also receives `CLEANAUDIT_PUBLICATION_AUTHORIZED=true`; set it only after publication approval. Preview deployments and `/app/` remain `noindex`.
+Both frontends are public; there is no internal backend service. No bindings are configured: the source has no server-side service-to-service calls. The PDF code fetches a bundled font asset, not another service.
+
+Vercel builds each service independently. `website` runs `npm ci` and `npm run build:site`; `inspection-app` runs `npm ci --include=dev` and `npm run build`. Both output `dist/`. Service definitions and public rewrites are in `vercel.json`; no top-level install/build/output/framework setting is used.
+
+Use `npx vercel@latest dev --local` to test both services and their routing together.
+
+For Vercel import, select repository `brerei/Clean-Audit-Web`, branch `main`, and repository root `.`. Let `vercel.json` define the services rather than setting a root-level framework or build command. Use Node.js 22.x (at least 22.23.4).
+
+Production builds require `PUBLIC_SITE_ORIGIN` to be a verified canonical origin. Landing-page indexing remains disabled unless the production build also receives `CLEANAUDIT_PUBLICATION_AUTHORIZED=true`; set it only after publication approval. Preview deployments and `/app/` remain `noindex`.
 
 The proposed source-code link is intentionally absent from the site while this repository is private and no public source release is authorized.
 

@@ -1,7 +1,38 @@
 {
-  "installCommand": "npm ci && npm ci --include=dev --prefix app-source",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "website": {
+      "root": ".",
+      "framework": "astro",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build:site",
+      "outputDirectory": "dist"
+    },
+    "inspection-app": {
+      "root": "app-source",
+      "framework": "vite",
+      "installCommand": "npm ci --include=dev",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist"
+    }
+  },
+  "redirects": [
+    { "source": "/app", "destination": "/app/", "permanent": true }
+  ],
+  "rewrites": [
+    {
+      "source": "/app/",
+      "destination": { "service": "inspection-app", "path": "/" }
+    },
+    {
+      "source": "/app/:path*",
+      "destination": { "service": "inspection-app", "path": "/:path*" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "website" }
+    }
+  ],
   "headers": [
     {
       "source": "/app/sw.js",

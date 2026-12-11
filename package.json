@@ -10,6 +10,7 @@
     "dev": "cat app-source/THIRD_PARTY_NOTICES.md THIRD_PARTY_NOTICES.md > public/THIRD_PARTY_NOTICES.md && astro dev --host 127.0.0.1",
     "dev:app": "npm run dev --prefix app-source -- --host 127.0.0.1",
     "build": "cat app-source/THIRD_PARTY_NOTICES.md THIRD_PARTY_NOTICES.md > public/THIRD_PARTY_NOTICES.md && npm run build --prefix app-source && astro build && mkdir -p dist/app && cp -R app-source/dist/. dist/app/",
+    "build:site": "cat app-source/THIRD_PARTY_NOTICES.md THIRD_PARTY_NOTICES.md > public/THIRD_PARTY_NOTICES.md && astro build",
     "check": "cat app-source/THIRD_PARTY_NOTICES.md THIRD_PARTY_NOTICES.md > public/THIRD_PARTY_NOTICES.md && npm run check --prefix app-source && astro build && mkdir -p dist/app && cp -R app-source/dist/. dist/app/",
     "test": "npm run test --prefix app-source -- --run",
     "test:e2e": "npm run test:e2e --prefix app-source",
